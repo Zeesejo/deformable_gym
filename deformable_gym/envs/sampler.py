@@ -60,7 +60,7 @@ class GaussianCurriculumSampler(Sampler):
         self.step_size = step_size
 
     def sample_initial_pose(self) -> npt.NDArray:
-        self.sigma += self.step_size
+        self.sigma = self.sigma + self.step_size
         return self.rng.normal(self.mu, self.sigma)
 
 
@@ -78,8 +78,8 @@ class UniformCurriculumSampler(Sampler):
         self.step_size = step_size
 
     def sample_initial_pose(self) -> npt.NDArray:
-        self.high += self.step_size
-        self.low -= self.step_size
+        self.high = self.high + self.step_size
+        self.low = self.low - self.step_size
         return self.rng.uniform(self.low, self.high)
 
 
